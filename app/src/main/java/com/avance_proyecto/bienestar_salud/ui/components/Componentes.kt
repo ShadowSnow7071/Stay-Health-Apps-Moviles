@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.Image
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.CalendarMonth
@@ -70,6 +71,8 @@ import com.avance_proyecto.bienestar_salud.ui.theme.ChipFondo
 import com.avance_proyecto.bienestar_salud.ui.theme.RojoEliminar
 import com.avance_proyecto.bienestar_salud.ui.theme.TextoDeshabilitado
 import com.avance_proyecto.bienestar_salud.ui.theme.TextoSecundario
+import androidx.compose.ui.res.painterResource
+import com.avance_proyecto.bienestar_salud.R
 
 // En horizontal (o tablet) el ancho pasa de 600 dp: se usan dos columnas y riel lateral.
 @Composable
@@ -245,21 +248,12 @@ fun Tarjeta(
 }
 
 @Composable
-fun IconoMarca(tamano: Dp) {
-    Box(
-        Modifier
-            .size(tamano)
-            .clip(RoundedCornerShape(tamano * 0.28f))
-            .background(AzulEncabezado),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.Outlined.Spa,
-            contentDescription = null,
-            tint = AzulPrimario,
-            modifier = Modifier.size(tamano * 0.5f)
-        )
-    }
+fun IconoMarca(tamano: Dp, modifier: Modifier = Modifier) {
+    Image(
+        painter = painterResource(R.drawable.logo_stay_healthy),
+        contentDescription = "Logo Stay Healthy",
+        modifier = modifier.size(tamano)
+    )
 }
 
 // ---------- Selección ----------
