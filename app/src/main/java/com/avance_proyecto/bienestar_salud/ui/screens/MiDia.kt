@@ -35,7 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -131,23 +130,23 @@ fun PantallaMiDia(
         if (esPantallaAncha()) {
             Row(
                 Modifier.fillMaxSize().padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
+                horizontalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 Column(
                     Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
                     content = columnaIzquierda
                 )
                 Column(
                     Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
                     content = columnaDerecha
                 )
             }
         } else {
             Column(
                 Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(20.dp)
             ) {
                 columnaIzquierda()
                 columnaDerecha()
@@ -227,15 +226,19 @@ private fun BannerEnergia(energia: Energia) {
             .height(IntrinsicSize.Min)
     ) {
         Box(Modifier.width(4.dp).fillMaxHeight().background(AzulPrimario))
-        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = AzulPrimario, modifier = Modifier.size(24.dp))
-            Spacer(Modifier.width(12.dp))
+        Row(
+            Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = AzulPrimario, modifier = Modifier.size(26.dp))
+            Spacer(Modifier.width(14.dp))
             Column {
                 Text(
                     "SEGÚN TU ENERGÍA " + energia.etiqueta.uppercase(),
                     style = MaterialTheme.typography.labelMedium,
                     color = TextoSecundario
                 )
+                Spacer(Modifier.height(2.dp))
                 Text(
                     energia.sugerencia,
                     style = MaterialTheme.typography.bodyLarge,
@@ -258,17 +261,14 @@ private fun SeccionTareasHoy(
     onVerTodas: () -> Unit,
     onAgregar: () -> Unit
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                Text("PRIORIDAD SUGERIDA", style = MaterialTheme.typography.labelMedium, color = TextoSecundario)
-                Text(
-                    "Tareas para hoy",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = AzulTexto,
-                    modifier = Modifier.semantics { heading() }
-                )
-            }
+            Text(
+                "Tareas para hoy",
+                style = MaterialTheme.typography.titleMedium,
+                color = AzulTexto,
+                modifier = Modifier.weight(1f).semantics { heading() }
+            )
             TextButton(onClick = onVerTodas) {
                 Text("Ver todas", fontWeight = FontWeight.Bold, color = AzulPrimario)
             }

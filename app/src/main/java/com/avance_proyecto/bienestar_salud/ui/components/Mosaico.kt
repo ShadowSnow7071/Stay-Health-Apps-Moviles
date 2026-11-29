@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.avance_proyecto.bienestar_salud.ui.theme.AzulPrimario
 import com.avance_proyecto.bienestar_salud.ui.theme.AzulTexto
 import com.avance_proyecto.bienestar_salud.ui.theme.BordeSuave
@@ -35,17 +36,22 @@ fun MosaicoDato(icono: ImageVector, etiqueta: String, valor: String, modifier: M
         modifier
             .clip(RoundedCornerShape(14.dp))
             .background(FondoSuave)
-            .padding(horizontal = 8.dp, vertical = 12.dp),
+            .padding(horizontal = 6.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(icono, contentDescription = null, tint = AzulPrimario, modifier = Modifier.size(24.dp))
+        Icon(icono, contentDescription = null, tint = AzulPrimario, modifier = Modifier.size(30.dp))
+        Spacer(Modifier.height(6.dp))
+        Text(
+            etiqueta,
+            style = MaterialTheme.typography.bodySmall,
+            color = TextoSecundario,
+            textAlign = TextAlign.Center
+        )
         Spacer(Modifier.height(4.dp))
-        Text(etiqueta, style = MaterialTheme.typography.bodyMedium, color = TextoSecundario, textAlign = TextAlign.Center)
-        Spacer(Modifier.height(2.dp))
         Text(
             valor,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, lineHeight = 21.sp),
+            fontWeight = FontWeight.ExtraBold,
             color = AzulTexto,
             textAlign = TextAlign.Center
         )

@@ -242,7 +242,7 @@ private fun TarjetaConstancia(dias: List<String>, aguaPorDia: Map<String, Int>, 
                     modifier = Modifier.weight(1f)
                 )
                 Text(
-                    "Meta: $META_VASOS diarios (✓ = meta cumplida)",
+                    "Meta: $META_VASOS diarios",
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                     color = AzulTexto
