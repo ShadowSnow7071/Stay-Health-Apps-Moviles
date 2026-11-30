@@ -40,7 +40,6 @@ import com.avance_proyecto.bienestar_salud.ui.components.BotonPrincipal
 import com.avance_proyecto.bienestar_salud.ui.components.ChipOpcion
 import com.avance_proyecto.bienestar_salud.ui.components.EncabezadoTab
 import com.avance_proyecto.bienestar_salud.ui.components.Tarjeta
-import com.avance_proyecto.bienestar_salud.ui.components.esPantallaAncha
 import com.avance_proyecto.bienestar_salud.ui.theme.AzulPrimario
 import com.avance_proyecto.bienestar_salud.ui.theme.AzulTexto
 import com.avance_proyecto.bienestar_salud.ui.theme.FondoApp
@@ -111,47 +110,25 @@ fun PantallaCheckin(
             }
         )
 
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-            if (esPantallaAncha()) {
-                Row(
-                    Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        tarjetaSueno()
-                        tarjetaEnergia()
-                    }
-                    Column(Modifier.weight(1f)) {
-                        tarjetaAnimo()
-                    }
-                }
-            } else {
-                Column(
-                    Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    tarjetaSueno()
-                    tarjetaEnergia()
-                    tarjetaAnimo()
-                }
-            }
-        }
-
-        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .navigationBarsPadding(),
+            contentAlignment = Alignment.TopCenter
+        ) {
             Column(
                 Modifier
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-                    .navigationBarsPadding(),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                tarjetaSueno()
+                tarjetaEnergia()
+                tarjetaAnimo()
+
                 BotonPrincipal(
                     texto = if (esEdicion) "Guardar cambios" else "Empezar mi día",
                     enabled = completo,
@@ -163,7 +140,6 @@ fun PantallaCheckin(
                         }
                     }
                 )
-                Spacer(Modifier.height(6.dp))
                 Text(
                     text = if (completo) "Todo listo para comenzar" else "Completa las 3 preguntas para continuar",
                     style = MaterialTheme.typography.bodyMedium,

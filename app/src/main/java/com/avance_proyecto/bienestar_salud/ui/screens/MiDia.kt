@@ -3,10 +3,8 @@ package com.avance_proyecto.bienestar_salud.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Add
@@ -59,13 +57,13 @@ import com.avance_proyecto.bienestar_salud.ui.components.BotonCirculo
 import com.avance_proyecto.bienestar_salud.ui.components.BotonIconoCuadrado
 import com.avance_proyecto.bienestar_salud.ui.components.BotonPrincipal
 import com.avance_proyecto.bienestar_salud.ui.components.BotonSecundario
+import com.avance_proyecto.bienestar_salud.ui.components.DosColumnas
 import com.avance_proyecto.bienestar_salud.ui.components.EncabezadoTab
 import com.avance_proyecto.bienestar_salud.ui.components.EtiquetaEsfuerzo
 import com.avance_proyecto.bienestar_salud.ui.components.FilaFechaTarea
 import com.avance_proyecto.bienestar_salud.ui.components.MosaicoDato
 import com.avance_proyecto.bienestar_salud.ui.components.SeparadorSuave
 import com.avance_proyecto.bienestar_salud.ui.components.Tarjeta
-import com.avance_proyecto.bienestar_salud.ui.components.esPantallaAncha
 import com.avance_proyecto.bienestar_salud.ui.theme.AzulPrimario
 import com.avance_proyecto.bienestar_salud.ui.theme.AzulTexto
 import com.avance_proyecto.bienestar_salud.ui.theme.BordeCampo
@@ -127,31 +125,11 @@ fun PantallaMiDia(
                 BotonIconoCuadrado(Icons.Outlined.Settings, "Ajustes", onAjustes)
             }
         )
-        if (esPantallaAncha()) {
-            Row(
-                Modifier.fillMaxSize().padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(20.dp)
-            ) {
-                Column(
-                    Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
-                    content = columnaIzquierda
-                )
-                Column(
-                    Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(20.dp),
-                    content = columnaDerecha
-                )
-            }
-        } else {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp)
-            ) {
-                columnaIzquierda()
-                columnaDerecha()
-            }
-        }
+        DosColumnas(
+            izquierda = columnaIzquierda,
+            derecha = columnaDerecha,
+            separacion = 20.dp
+        )
     }
 }
 
@@ -250,7 +228,7 @@ private fun BannerEnergia(energia: Energia) {
     }
 }
 
-// ---------- Tareas para hoy ----------
+// Tareas para hoy ----------
 
 @Composable
 private fun SeccionTareasHoy(
@@ -322,7 +300,7 @@ private fun TarjetaTareaCorta(
     }
 }
 
-// ---------- Agua ----------
+// Agua ----------
 
 @Composable
 private fun TarjetaAgua(vasos: Int, onMas: () -> Unit, onMenos: () -> Unit) {

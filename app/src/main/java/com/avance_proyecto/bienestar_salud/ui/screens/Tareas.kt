@@ -44,6 +44,7 @@ import com.avance_proyecto.bienestar_salud.data.Tarea
 import com.avance_proyecto.bienestar_salud.model.Energia
 import com.avance_proyecto.bienestar_salud.model.Esfuerzo
 import com.avance_proyecto.bienestar_salud.model.comoEnum
+import com.avance_proyecto.bienestar_salud.model.prioridad
 import com.avance_proyecto.bienestar_salud.ui.components.BotonCirculo
 import com.avance_proyecto.bienestar_salud.ui.components.BotonIconoCuadrado
 import com.avance_proyecto.bienestar_salud.ui.components.BotonPrincipal
@@ -291,3 +292,16 @@ private fun EstadoVacio(onAgregar: () -> Unit) {
         BotonPrincipal("Agregar tarea", onAgregar, icono = Icons.Outlined.Add)
     }
 }
+
+// Orden según la energía del día (lo usan Mi día y Mis tareas) ----------
+
+// Conexión energía -> tareas: energía baja pone primero las ligeras, energía alta las exigentes.
+// Con la misma prioridad se ordena por fecha y luego por hora.
+fun ordenarPendientes(tareas: List<Tarea>, energia: Energia?): List<Tarea> =
+    tareas.filter { !it.hecha }.sortedWith(
+        compareBy<Tarea>(
+            { (it.esfuerzo.comoEnum<Esfuerzo>() ?: Esfuerzo.MEDIA).prioridad(energia) },
+            { it.fecha },
+            { it.hora ?: "99:99" }
+        )
+    )

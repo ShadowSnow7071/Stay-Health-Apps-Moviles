@@ -4,9 +4,7 @@ import android.app.DatePickerDialog
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.Bolt
@@ -45,10 +43,10 @@ import com.avance_proyecto.bienestar_salud.model.META_VASOS
 import com.avance_proyecto.bienestar_salud.model.Sueno
 import com.avance_proyecto.bienestar_salud.model.comoEnum
 import com.avance_proyecto.bienestar_salud.ui.components.BotonIconoCuadrado
+import com.avance_proyecto.bienestar_salud.ui.components.DosColumnas
 import com.avance_proyecto.bienestar_salud.ui.components.EncabezadoTab
 import com.avance_proyecto.bienestar_salud.ui.components.MosaicoDato
 import com.avance_proyecto.bienestar_salud.ui.components.Tarjeta
-import com.avance_proyecto.bienestar_salud.ui.components.esPantallaAncha
 import com.avance_proyecto.bienestar_salud.ui.theme.AzulPrimario
 import com.avance_proyecto.bienestar_salud.ui.theme.AzulTexto
 import com.avance_proyecto.bienestar_salud.ui.theme.BarraGrafica
@@ -109,31 +107,7 @@ fun PantallaProgreso(vm: AppViewModel, onAjustes: () -> Unit) {
             titulo = "Mi progreso",
             accion = { BotonIconoCuadrado(Icons.Outlined.Settings, "Ajustes", onAjustes) }
         )
-        if (esPantallaAncha()) {
-            Row(
-                Modifier.fillMaxSize().padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Column(
-                    Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    content = constancia
-                )
-                Column(
-                    Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    content = resto
-                )
-            }
-        } else {
-            Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                constancia()
-                resto()
-            }
-        }
+        DosColumnas(izquierda = constancia, derecha = resto)
     }
 }
 
