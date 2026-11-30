@@ -4,6 +4,9 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+
+// FECHAS
+
 // Las fechas se guardan como texto yyyy-MM-dd (ordenan bien en SQLite) y se muestran en español.
 object Fechas {
     private val ES: Locale = Locale.forLanguageTag("es-MX")
@@ -67,5 +70,50 @@ object Fechas {
             h < 19 -> "Buenas tardes"
             else -> "Buenas noches"
         }
+    }
+}
+
+
+// VALIDACIÓN DEL REGISTRO (única fuente de reglas)
+// La pantalla muestra estos requisitos en tiempo real y el ViewModel
+// los vuelve a comprobar antes de guardar la cuenta.
+
+object ValidadorRegistro {
+    const val LONGITUD_MINIMA_USUARIO = 3
+    const val LONGITUD_MINIMA_PASSWORD = 6
+
+    // Letras (con acentos), números, espacio, punto, guion y guion bajo.
+    private val PATRON_USUARIO = Regex("^[\\p{L}\\p{N}._\\- ]+$")
+
+    data class Requisito(val texto: String, val cumplido: Boolean)
+
+    fun requisitosPassword(password: String): List<Requisito> = listOf(
+        Requisito("Mínimo $LONGITUD_MINIMA_PASSWORD caracteres", password.length >= LONGITUD_MINIMA_PASSWORD),
+        Requisito("Al menos una letra mayúscula", password.any { it.isUpperCase() }),
+        Requisito("Al menos un número", password.any { it.isDigit() }),
+        // El espacio no cuenta como símbolo.
+        Requisito("Al menos un símbolo (ej: !@#\$)", password.any { !it.isLetterOrDigit() && !it.isWhitespace() })
+    )
+
+    fun passwordValida(password: String): Boolean = requisitosPassword(password).all { it.cumplido }
+
+    // Devuelve el mensaje de error del nombre de usuario, o null si está bien.
+    fun validarNombreUsuario(nombre: String): String? {
+        val limpio = nombre.trim()
+        if (limpio.length < LONGITUD_MINIMA_USUARIO) {
+            return "El nombre de usuario debe tener al menos $LONGITUD_MINIMA_USUARIO caracteres"
+        }
+        if (!PATRON_USUARIO.matches(limpio)) {
+            return "Usa solo letras, números, espacios, punto, guion o guion bajo"
+        }
+        return null
+    }
+
+    // Validación completa antes de crear la cuenta (null = todo bien).
+    fun validarRegistro(nombre: String, password: String): String? {
+        val errorNombre = validarNombreUsuario(nombre)
+        if (errorNombre != null) return errorNombre
+        val faltantes = requisitosPassword(password).filter { !it.cumplido }.map { it.texto }
+        return if (faltantes.isEmpty()) null else "La contraseña debe cumplir: " + faltantes.joinToString(", ")
     }
 }

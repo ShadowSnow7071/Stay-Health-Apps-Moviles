@@ -45,32 +45,3 @@ object Seguridad {
 
     private fun codificar(bytes: ByteArray): String = Base64.encodeToString(bytes, Base64.NO_WRAP)
 }
-
-object ValidadorRegistro {
-    fun validarPassword(password: String): List<String> {
-        val errores = mutableListOf<String>()
-        if (password.length < 6) errores.add("Mínimo 6 caracteres")
-        if (!password.any { it.isUpperCase() }) errores.add("Al menos una letra mayúscula")
-        if (!password.any { it.isDigit() }) errores.add("Al menos un número")
-        if (!password.any { !it.isLetterOrDigit() }) errores.add("Al menos un símbolo (ej: !@#$)")
-        return errores
-    }
-
-    fun validarNombreUsuario(nombre: String): String? {
-        val limpio = nombre.trim()
-        if (limpio.length < 3) return "El nombre de usuario debe tener al menos 3 caracteres"
-        if (!Regex("^[\\p{L}\\p{N}._\\- ]+$").matches(limpio)) {
-            return "Usa solo letras, números, espacios, punto, guion o guion bajo"
-        }
-        return null
-    }
-
-    fun validarRegistro(nombre: String, password: String): String? {
-        val errorNombre = validarNombreUsuario(nombre)
-        if (errorNombre != null) return errorNombre
-        val erroresPass = validarPassword(password)
-        return if (erroresPass.isNotEmpty()) {
-            "La contraseña debe cumplir: " + erroresPass.joinToString(", ")
-        } else null
-    }
-}

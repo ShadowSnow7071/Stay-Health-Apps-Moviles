@@ -121,7 +121,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun registrarse(nombre: String, password: String, alResultar: (ResultadoAuth) -> Unit) {
         viewModelScope.launch {
             val limpio = nombre.trim()
-            val problema = validarRegistro(limpio, password)
+            val problema = ValidadorRegistro.validarRegistro(limpio, password)
             if (problema != null) {
                 alResultar(ResultadoAuth(error = problema))
                 return@launch
@@ -187,11 +187,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun validarPassword(password: String): List<String> =
-        ValidadorRegistro.validarPassword(password)
-
-    fun validarRegistro(nombre: String, password: String): String? =
-        ValidadorRegistro.validarRegistro(nombre, password)
 
     // ---------- Check-in, agua y hábitos ----------
 
