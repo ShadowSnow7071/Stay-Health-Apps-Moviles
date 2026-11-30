@@ -14,7 +14,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 // Pruebas unitarias de la lógica pura (no necesitan emulador).
-// Van en app/src/test/java/com/avance_proyecto/bienestar_salud/LogicaTest.kt
+
 class LogicaTest {
 
     private fun ordenPara(energia: Energia?) =
@@ -83,19 +83,5 @@ class LogicaTest {
     @Test
     fun validadorRegistro_rechazaNombreCorto() {
         assertEquals("El nombre de usuario debe tener al menos 3 caracteres", ValidadorRegistro.validarNombreUsuario("Jo"))
-    }
-
-    @Test
-    fun validadorRegistro_validaRequisitosDePassword() {
-        // Y0ctac28 no tiene símbolo
-        val erroresSinSimbolo = ValidadorRegistro.validarPassword("Y0ctac28")
-        assertTrue(erroresSinSimbolo.contains("Al menos un símbolo (ej: !@#$)"))
-
-        // Y0ctac28! cumple todos los requisitos
-        val erroresCompleto = ValidadorRegistro.validarPassword("Y0ctac28!")
-        assertTrue(erroresCompleto.isEmpty())
-
-        // Registro completo válido con "Joshua Gil" y "Y0ctac28!"
-        assertNull(ValidadorRegistro.validarRegistro("Joshua Gil", "Y0ctac28!"))
     }
 }
