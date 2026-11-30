@@ -63,6 +63,23 @@ object Fechas {
 
     fun hora(hora: Int, minuto: Int): String = String.format(Locale.US, "%02d:%02d", hora, minuto)
 
+    // Comprueba si una tarea pendiente ya superó su fecha u hora programada.
+    fun esAtrasada(fecha: String, hora: String?, hoy: String): Boolean {
+        if (fecha < hoy) return true
+        if (fecha == hoy && hora != null) {
+            val cal = Calendar.getInstance()
+            val actualHora = cal.get(Calendar.HOUR_OF_DAY)
+            val actualMin = cal.get(Calendar.MINUTE)
+            val partes = hora.split(":")
+            val h = partes.getOrNull(0)?.toIntOrNull() ?: 23
+            val m = partes.getOrNull(1)?.toIntOrNull() ?: 59
+            if (h < actualHora || (h == actualHora && m < actualMin)) {
+                return true
+            }
+        }
+        return false
+    }
+
     fun saludo(): String {
         val h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
         return when {

@@ -88,7 +88,7 @@ fun PantallaTareaForm(vm: AppViewModel, id: Long, onVolver: () -> Unit) {
 
     fun elegirFecha() {
         val actual = Fechas.parsear(fecha)
-        DatePickerDialog(
+        val dialog = DatePickerDialog(
             contexto,
             { _, anio, mes, dia ->
                 val elegida = Calendar.getInstance()
@@ -98,7 +98,18 @@ fun PantallaTareaForm(vm: AppViewModel, id: Long, onVolver: () -> Unit) {
             actual.get(Calendar.YEAR),
             actual.get(Calendar.MONTH),
             actual.get(Calendar.DAY_OF_MONTH)
-        ).show()
+        )
+        // Al crear una tarea nueva, restringe la fecha mínima al inicio del día de hoy.
+        if (id == 0L) {
+            val hoyCal = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+            dialog.datePicker.minDate = hoyCal.timeInMillis
+        }
+        dialog.show()
     }
 
     fun elegirHora() {

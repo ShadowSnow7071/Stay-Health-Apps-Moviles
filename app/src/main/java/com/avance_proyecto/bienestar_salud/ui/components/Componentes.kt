@@ -341,16 +341,25 @@ fun EtiquetaEsfuerzo(esfuerzo: Esfuerzo) {
 
 @Composable
 fun FilaFechaTarea(tarea: Tarea, hoy: String) {
-    val texto = Fechas.etiqueta(tarea.fecha, hoy) + " · " + (tarea.hora ?: "Sin hora")
+    val atrasada = !tarea.hecha && Fechas.esAtrasada(tarea.fecha, tarea.hora, hoy)
+    val prefijo = if (atrasada) "Atrasada · " else ""
+    val texto = prefijo + Fechas.etiqueta(tarea.fecha, hoy) + (if (tarea.hora != null) " · " + tarea.hora else "")
+    val color = if (atrasada) RojoEliminar else TextoSecundario
+
     Row(verticalAlignment = Alignment.CenterVertically) {
         Icon(
             Icons.Outlined.CalendarMonth,
             contentDescription = null,
-            tint = TextoSecundario,
+            tint = color,
             modifier = Modifier.size(16.dp)
         )
         Spacer(Modifier.width(6.dp))
-        Text(texto, style = MaterialTheme.typography.bodyMedium, color = TextoSecundario)
+        Text(
+            texto,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = if (atrasada) FontWeight.Bold else FontWeight.Normal,
+            color = color
+        )
     }
 }
 

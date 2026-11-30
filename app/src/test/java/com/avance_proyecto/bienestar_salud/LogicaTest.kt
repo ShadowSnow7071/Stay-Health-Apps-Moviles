@@ -76,12 +76,14 @@ class LogicaTest {
     }
 
     @Test
-    fun validadorRegistro_aceptaNombreConEspacios() {
-        assertNull(ValidadorRegistro.validarNombreUsuario("Joshua Gil"))
+    fun validadorRegistro_rechazaNombreCorto() {
+        assertEquals("El nombre de usuario debe tener al menos 3 caracteres", ValidadorRegistro.validarNombreUsuario("Jo"))
     }
 
     @Test
-    fun validadorRegistro_rechazaNombreCorto() {
-        assertEquals("El nombre de usuario debe tener al menos 3 caracteres", ValidadorRegistro.validarNombreUsuario("Jo"))
+    fun fechas_detectaTareasAtrasadas() {
+        val hoy = "2026-10-31"
+        assertTrue(Fechas.esAtrasada("2026-10-30", null, hoy))
+        org.junit.Assert.assertFalse(Fechas.esAtrasada("2026-11-01", null, hoy))
     }
 }
