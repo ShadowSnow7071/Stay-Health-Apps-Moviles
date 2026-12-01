@@ -92,17 +92,18 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     init {
-        // Restaurar la sesión si la persona marcó "Mantener sesión iniciada".
+        // Restaurar la sesión si la persona marcó "Mantener sesión iniciada" y no ha pasado 1 semana (7 días).
         viewModelScope.launch {
-            val id = prefs.sesionUsuarioId
-            val guardado = if (id > 0) db.usuarioDao().buscarPorId(id) else null
-            if (guardado == null) {
-                prefs.sesionUsuarioId = -1L
-                _destinoInicial.value = Rutas.BIENVENIDA
-            } else {
-                _usuario.value = guardado
-                _destinoInicial.value = destinoPara(guardado.id)
+            if (prefs.sesionActivaYValida) {
+                val guardado = db.usuarioDao().buscarPorId(prefs.sesionUsuarioId)
+                if (guardado != null) {
+                    _usuario.value = guardado
+                    _destinoInicial.value = destinoPara(guardado.id)
+                    return@launch
+                }
             }
+            prefs.limpiarSesion()
+            _destinoInicial.value = Rutas.BIENVENIDA
         }
     }
 
@@ -138,7 +139,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             _usuario.value = Usuario(id = id, nombreUsuario = limpio, passwordHash = hash)
-            prefs.sesionUsuarioId = -1L
+            prefs.limpiarSesion()
             alResultar(ResultadoAuth(destino = Rutas.CHECKIN))
         }
     }
@@ -164,13 +165,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             _usuario.value = encontrado
-            prefs.sesionUsuarioId = if (mantenerSesion) encontrado.id else -1L
+            if (mantenerSesion) {
+                prefs.guardarSesion(encontrado.id, diasValidez = 7)
+            } else {
+                prefs.limpiarSesion()
+            }
             alResultar(ResultadoAuth(destino = destinoPara(encontrado.id)))
         }
     }
 
     fun cerrarSesion() {
-        prefs.sesionUsuarioId = -1L
+        prefs.limpiarSesion()
         diaSeleccionado.value = null
         _usuario.value = null
     }

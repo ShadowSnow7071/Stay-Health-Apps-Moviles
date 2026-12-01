@@ -163,7 +163,7 @@ abstract class AppDatabase : RoomDatabase() {
 
 // PREFERENCIAS (sesión y recordatorios)
 
-// Sesión ("mantener sesión iniciada") y ajustes de recordatorios.
+// Sesión ("mantener sesión iniciada" por 1 semana) y ajustes de recordatorios.
 class Preferencias(contexto: Context) {
     private val sp = contexto.applicationContext
         .getSharedPreferences("stay_healthy_prefs", Context.MODE_PRIVATE)
@@ -171,6 +171,32 @@ class Preferencias(contexto: Context) {
     var sesionUsuarioId: Long
         get() = sp.getLong("sesion_usuario_id", -1L)
         set(valor) { sp.edit().putLong("sesion_usuario_id", valor).apply() }
+
+    var sesionExpiracionMs: Long
+        get() = sp.getLong("sesion_expiracion_ms", 0L)
+        set(valor) { sp.edit().putLong("sesion_expiracion_ms", valor).apply() }
+
+    val sesionActivaYValida: Boolean
+        get() {
+            val id = sesionUsuarioId
+            val expiracion = sesionExpiracionMs
+            return id > 0L && System.currentTimeMillis() < expiracion
+        }
+
+    fun guardarSesion(usuarioId: Long, diasValidez: Int = 7) {
+        val expiracionMs = System.currentTimeMillis() + (diasValidez * 24 * 60 * 60 * 1000L)
+        sp.edit()
+            .putLong("sesion_usuario_id", usuarioId)
+            .putLong("sesion_expiracion_ms", expiracionMs)
+            .apply()
+    }
+
+    fun limpiarSesion() {
+        sp.edit()
+            .putLong("sesion_usuario_id", -1L)
+            .putLong("sesion_expiracion_ms", 0L)
+            .apply()
+    }
 
     var recordarAgua: Boolean
         get() = sp.getBoolean("recordar_agua", false)
