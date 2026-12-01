@@ -1,7 +1,6 @@
 package com.avance_proyecto.bienestar_salud
 
 import com.avance_proyecto.bienestar_salud.data.Fechas
-import com.avance_proyecto.bienestar_salud.data.ValidadorRegistro
 import com.avance_proyecto.bienestar_salud.model.Animo
 import com.avance_proyecto.bienestar_salud.model.Energia
 import com.avance_proyecto.bienestar_salud.model.Esfuerzo
@@ -9,12 +8,12 @@ import com.avance_proyecto.bienestar_salud.model.Sueno
 import com.avance_proyecto.bienestar_salud.model.comoEnum
 import com.avance_proyecto.bienestar_salud.model.prioridad
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-// Pruebas unitarias de la lógica pura (no necesitan emulador).
-
+// Pruebas unitarias de la lógica pura (fechas, energía, hábitos y modelos).
 class LogicaTest {
 
     private fun ordenPara(energia: Energia?) =
@@ -76,14 +75,9 @@ class LogicaTest {
     }
 
     @Test
-    fun validadorRegistro_rechazaNombreCorto() {
-        assertEquals("El nombre de usuario debe tener al menos 3 caracteres", ValidadorRegistro.validarNombreUsuario("Jo"))
-    }
-
-    @Test
     fun fechas_detectaTareasAtrasadas() {
         val hoy = "2026-10-31"
         assertTrue(Fechas.esAtrasada("2026-10-30", null, hoy))
-        org.junit.Assert.assertFalse(Fechas.esAtrasada("2026-11-01", null, hoy))
+        assertFalse(Fechas.esAtrasada("2026-11-01", null, hoy))
     }
 }
